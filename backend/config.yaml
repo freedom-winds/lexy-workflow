@@ -1,0 +1,28 @@
+# Lexy Workflow Platform - local backend configuration.
+# Environment variables prefixed with LEXY_ override values here.
+
+app_name: "Lexy Workflow Platform"
+version: "0.1.0"
+environment: "local"
+
+host: "127.0.0.1"
+port: 8000
+
+cors_origins:
+  - "http://127.0.0.1:5173"
+  - "http://localhost:5173"
+
+# Local data directory (SQLite, encryption key, run artifacts metadata).
+data_dir: "./data"
+
+# Sandbox root for all filesystem / shell / browser screenshot operations.
+# Nothing should ever be written outside of this path.
+workspace_dir: "./workspace"
+
+# SQLite by default. Use postgresql+psycopg URLs to switch later.
+database_url: "sqlite:///./data/lexy.db"
+
+# Leave empty to auto-generate a Fernet key under data_dir on first run.
+encryption_key: ""
+
+log_level: "INFO"
